@@ -1,0 +1,7 @@
+{
+  "name": "CineBoxApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
