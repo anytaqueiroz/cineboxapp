@@ -1,0 +1,66 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltarPagina()">← Voltar</ion-button>
+    </ion-buttons>
+    <ion-title>🎥 Catálogo</ion-title>
+    <ion-searchbar
+      placeholder="Buscar filme..."
+      [(ngModel)]="termoBusca"
+      (ionInput)="filtrarFilmes()"
+      color="light"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="dark" fullscreen>
+  <div *ngFor="let categoria of categorias" class="categoria-container">
+    <h2 class="categoria-titulo">{{ categoria.nome }}</h2>
+
+    <div class="carrossel-wrapper">
+      <button class="seta esquerda" (click)="scroll(categoria, 'esquerda')">◀</button>
+
+      <div class="carrossel" #scrollContainer (scroll)="verificarScroll(categoria, scrollContainer)">
+        <!-- Diretiva de filtro de filmes -->
+        <ng-container *appFilmeFiltrado="{ filmes: categoria.filmesFiltrados, notaMinima: notaMinima } let f">
+          <div class="filme-card" (click)="verDetalhes(f.id)">
+            <img [src]="f.imagem" [alt]="f.titulo" />
+            <div class="overlay">
+              <p class="titulo">{{ f.titulo }}</p>
+              <ion-button size="small" color="danger" (click)="toggleFavorito(f, $event)">
+                {{ filmesService.isFavorito(f.id) ? '★' : '☆' }}
+              </ion-button>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <button class="seta direita" (click)="scroll(categoria, 'direita')">▶</button>
+    </div>
+  </div>
+
+  <div *ngIf="carregando" class="loading">
+    <ion-spinner name="crescent" color="light"></ion-spinner>
+  </div>
+</ion-content>
+
+<style>
+  ion-content { --background: #0b0b0b; color: #fff; }
+  ion-toolbar { display: flex; align-items: center; justify-content: space-between; }
+  ion-toolbar ion-searchbar { max-width: 220px; margin-right: 10px; }
+  .categoria-container { margin-bottom: 40px; position: relative; }
+  .categoria-titulo { margin: 10px 16px; font-weight: bold; font-size: 1.5rem; color: #fff; }
+  .carrossel-wrapper { display: flex; align-items: center; position: relative; }
+  .carrossel { display: flex; overflow-x: auto; scroll-behavior: smooth; padding: 0 45px; gap: 12px; }
+  .carrossel::-webkit-scrollbar { display: none; }
+  .filme-card { position: relative; flex: 0 0 auto; width: 160px; height: 240px; border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform 0.3s; }
+  .filme-card:hover { transform: scale(1.08); }
+  .filme-card img { width: 100%; height: 100%; object-fit: cover; }
+  .overlay { position: absolute; bottom: 0; width: 100%; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: #fff; text-align: center; padding: 10px; }
+  .titulo { font-size: 13px; margin-bottom: 5px; }
+  .seta { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); border: none; color: #fff; font-size: 24px; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; z-index: 10; }
+  .seta.esquerda { left: 5px; }
+  .seta.direita { right: 5px; }
+  .loading { text-align: center; margin: 30px 0; }
+  @media (max-width: 768px) { .filme-card { width: 140px; height: 220px; } ion-toolbar ion-searchbar { max-width: 150px; } }
+</style>

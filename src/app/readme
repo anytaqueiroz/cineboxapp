@@ -1,0 +1,51 @@
+# CineBoxApp 🎬
+
+CineBoxApp é um aplicativo web híbrido desenvolvido com **Ionic 7 + Angular**, inspirado em plataformas de filmes e séries estilo Netflix. O projeto exibe filmes em carrosséis horizontais usando **Swiper** e consome uma **API externa** para popular os dados dinamicamente.  
+
+Ele é ideal para quem quer um exemplo moderno de **standalone components Angular**, integração com API e UI responsiva para mobile e desktop.  
+
+---
+
+---
+
+## 🛠️ Tecnologias e Bibliotecas
+
+- **Ionic 7** (standalone components)  
+- **Angular 16**  
+- **Swiper** (carrossel de filmes)  
+- **TypeScript**  
+- **RxJS**  
+- **CSS/SCSS** (estilo Netflix)  
+- **API REST** para filmes e séries  
+
+---
+
+## 💻 Funcionalidades
+
+- Página inicial com carrosséis de filmes por categoria  
+- Carrossel horizontal com **Swiper**  
+- Integração com API externa para carregar filmes dinamicamente  
+- Responsivo e compatível com desktop e mobile  
+- Estrutura modular com standalone components Angular  
+- Possibilidade de extensão para login, cadastro e avaliação de filmes  
+
+Instale as dependências:
+
+npm install
+
+
+Rode o projeto em ambiente de desenvolvimento:
+
+ionic serve
+
+
+Build para produção:
+
+ionic build
+📌 Observações
+
+Certifique-se de instalar a versão correta do Swiper compatível com Angular 16+
+
+Todos os componentes são standalone e devem ser importados individualmente
+
+Use CUSTOM_ELEMENTS_SCHEMA se Angular reclamar de elementos desconhecidos

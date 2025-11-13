@@ -1,20 +1,67 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>CineBox</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content color="dark" fullscreen>
+  <!-- Carrossel de Destaques -->
+  <div *ngIf="destaques.length > 0" class="secao">
+    <h2>🔥 Destaques</h2>
+    <div class="carrossel-horizontal">
+      <div class="filme-card" *ngFor="let filme of destaques" (click)="verDetalhes(filme.id)">
+        <img [src]="filme.imagem" [alt]="filme.titulo" />
+        <div class="overlay">
+          <p class="titulo">{{ filme.titulo }}</p>
+          <ion-button size="small" color="danger" (click)="toggleFavorito(filme, $event)">
+            {{ filmesService.isFavorito(filme.id) ? '★' : '☆' }}
+          </ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <!-- Favoritos da Usuária -->
+  <div *ngIf="favoritos.length > 0" class="secao">
+    <h2>❤️ Seus Favoritos</h2>
+    <div class="carrossel-horizontal">
+      <div class="filme-card" *ngFor="let filme of favoritos" (click)="verDetalhes(filme.id)">
+        <img [src]="filme.imagem" [alt]="filme.titulo" />
+        <div class="overlay">
+          <p class="titulo">{{ filme.titulo }}</p>
+          <ion-button size="small" color="danger" (click)="toggleFavorito(filme, $event)">
+            {{ filmesService.isFavorito(filme.id) ? '★' : '☆' }}
+          </ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botões rápidos / Navegação -->
+  <div class="secao">
+    <h2>⚡ Acesso rápido</h2>
+    <div class="botoes-rapidos">
+      <ion-button expand="block" size="large" color="primary" shape="round" (click)="go('/filmes')">
+        Lista de Filmes
+      </ion-button>
+      <ion-button expand="block" size="large" color="secondary" shape="round" (click)="go('/favoritos')">
+        Favoritos
+      </ion-button>
+    </div>
   </div>
 </ion-content>
+
+<style>
+  ion-content { --background: #0b0b0b; color: #fff; padding: 10px; }
+  .secao { margin-bottom: 32px; }
+  h2 { margin-left: 8px; font-size: 1.5rem; font-weight: bold; color: #fff; }
+  .carrossel-horizontal { display: flex; overflow-x: auto; gap: 12px; padding: 8px; }
+  .carrossel-horizontal::-webkit-scrollbar { display: none; }
+  .filme-card { flex: 0 0 auto; width: 160px; height: 240px; border-radius: 12px; overflow: hidden; position: relative; cursor: pointer; transition: transform 0.3s; }
+  .filme-card:hover { transform: scale(1.08); }
+  .filme-card img { width: 100%; height: 100%; object-fit: cover; }
+  .overlay { position: absolute; bottom: 0; width: 100%; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); text-align: center; padding: 8px; color: #fff; }
+  .titulo { font-size: 13px; margin-bottom: 4px; }
+  .botoes-rapidos { display: flex; flex-direction: column; gap: 12px; margin: 0 12px; }
+  ion-button[shape="round"] { font-weight: bold; font-size: 1.1rem; }
+</style>
